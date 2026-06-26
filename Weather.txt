@@ -1,0 +1,60 @@
+import pandas as pd
+weather=pd.read_csv('weather_prediction_dataset.csv')
+print(weather.info())
+weather.describe()
+
+#checking for the null values
+
+print(weather.isnull().sum())
+
+#Data preprocessing
+#--> Handle missing value
+weather=weather.dropna()
+
+#-->categorical variable
+weather=pd.get_dummies(weather,drop_first=True)
+weather.describe()
+#Feature selection
+
+x_train=weather.drop('BASEL_temp_mean', axis=1)
+y_train=weather['BASEL_temp_mean']
+
+#Split the data
+
+from sklearn.model_selection import train_test_split
+x_train,x_test,y_train,y_test=train_test_split(x_train,y_train,test_size=0.2,random_state=101)
+
+#Build and train the model
+
+from sklearn.linear_model import LinearRegression 
+model=LinearRegression()
+
+model.fit(x_train,y_train)
+
+#Evaluate Model
+
+from sklearn.metrics import mean_squared_error, r2_score
+
+y_pred = model.predict(x_test)
+
+# mean squared error
+
+mse=mean_squared_error(y_test,y_pred)
+print(f'Mean squared error:{mse}')
+
+#R squared Score
+
+r2= r2_score(y_test,y_pred)
+print(f'R-squared Score:{r2}')
+
+#Visualization
+
+import matplotlib.pyplot as plt
+
+plt.scatter(y_test,y_pred)
+plt.xlabel('Actual Value')
+plt.ylabel('Predicted Value')
+plt.title('Predictiing the Weather')
+plt.show()
+
+

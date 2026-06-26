@@ -1,0 +1,15 @@
+from pyngrok import ngrok
+import time
+
+ngrok.set_auth_token("")
+
+# Start streamlit in background
+get_ipython().system_raw(
+    "streamlit run app.py --server.port 8501 --server.address 0.0.0.0 &"
+)
+
+time.sleep(15)
+
+# Start ngrok
+public_url = ngrok.connect(8501)
+print("Your App:", public_url)
